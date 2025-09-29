@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои хотелки</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="/icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+</head>
+<body>
+   <!-- Модальное окно авторизации -->
+<div id="auth-modal" class="modal active">
+  <div class="modal-content auth-modal-content">
+      <div class="auth-container">
+          <h1>Вход</h1>
+          <div class="auth-buttons">
+              <button class="auth-btn denis-btn" data-user="denis">
+                  <i class="fas fa-user"></i>
+                  Денис
+              </button>
+              <button class="auth-btn alexandra-btn" data-user="alexandra">
+                  <i class="fas fa-user"></i>
+                  Александра
+              </button>
+          </div>
+      </div>
+  </div>
+</div>
+
+    <!-- Основной экран приложения -->
+    <div id="app-screen" class="screen">
+        <header class="header">
+            <h1>Хотелки</h1>
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="denis">Денис</button>
+                <button class="tab-btn" data-tab="alexandra">Александра</button>
+                <button class="tab-btn" data-tab="family">Family</button>
+            </div>
+            <button id="add-wish-btn" class="add-wish-btn">
+                <i class="fas fa-plus"></i>
+                Добавить хотелку
+            </button>
+        </header>
+
+        <main class="main">
+            <div id="wishlist-container" class="wishlist">
+                <!-- Карточки будут загружаться через JavaScript -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Модальное окно для добавления/редактирования хотелки -->
+    <div id="wish-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modal-title">Добавить хотелку</h2>
+            <form id="wish-form" enctype="multipart/form-data">
+                <input type="hidden" id="wish-id">
+                <div class="form-group">
+                    <label for="wish-name">Название товара:</label>
+                    <input type="text" id="wish-name" required>
+                </div>
+                <div class="form-group">
+                  <label for="wish-title">Заголовок:</label>
+                  <input type="text" id="wish-title" >
+              </div>
+                <div class="form-group">
+                    <label for="wish-price">Цена (руб.):</label>
+                    <input type="number" id="wish-price" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="wish-link">Ссылка на товар:</label>
+                    <input type="url" id="wish-link" placeholder="https://..." required>
+                </div>
+                <div class="form-group">
+                    <label for="wish-image">Изображение товара:</label>
+                    <input type="file" id="wish-image" accept="image/*">
+                    <div id="image-preview" class="image-preview"></div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Сохранить</button>
+                    <button type="button" class="btn-secondary" id="cancel-btn">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
